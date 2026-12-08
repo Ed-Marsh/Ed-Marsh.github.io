@@ -25,6 +25,11 @@ PAGES = {
         "Free tool to plan an anechoic chamber: enter the dimensions and get a panel "
         "cut list, hat and flat cut list, bill of materials and DXF drawings.",
     ),
+    "/facechan/": (
+        "FaceChan: self-hosted anonymous imageboard (ActivityPub)",
+        "A free, MIT licensed anonymous imageboard you host yourself, over Tor or "
+        "clearnet, with ActivityPub federation between instances. Runs with Docker.",
+    ),
 }
 MAX_IMAGE_BYTES = 400 * 1024
 
