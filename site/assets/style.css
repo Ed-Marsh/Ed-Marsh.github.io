@@ -161,6 +161,16 @@ ol {
   border-radius: 3px;
 }
 
+/* Keep the top of a phone screenshot, and all of a drawing. */
+.card img.phone {
+  object-position: top;
+}
+
+.card img.drawing {
+  object-fit: contain;
+  background: #fff;
+}
+
 .card h2 {
   margin: 0 0 0.35rem;
 }
