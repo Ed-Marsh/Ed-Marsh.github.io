@@ -20,6 +20,11 @@ PAGES = {
         "Run weather, mail, offline Wikipedia and text games like Zork over Meshtastic "
         "LoRa radio, from a PC or Raspberry Pi at home. Free to download.",
     ),
+    "/chamber-planner/": (
+        "Anechoic Chamber Panel Planner: cut lists, BOM and DXF",
+        "Free tool to plan an anechoic chamber: enter the dimensions and get a panel "
+        "cut list, hat and flat cut list, bill of materials and DXF drawings.",
+    ),
 }
 MAX_IMAGE_BYTES = 400 * 1024
 

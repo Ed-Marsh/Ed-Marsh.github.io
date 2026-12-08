@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anechoic Chamber Panel Planner: cut lists, BOM and DXF</title>
+  <meta name="description" content="Free tool to plan an anechoic chamber: enter the dimensions and get a panel cut list, hat and flat cut list, bill of materials and DXF drawings.">
+  <link rel="canonical" href="https://ed-marsh.github.io/chamber-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anechoic Chamber Panel Planner: cut lists, BOM and DXF">
+  <meta property="og:description" content="Free tool to plan an anechoic chamber: enter the dimensions and get a panel cut list, hat and flat cut list, bill of materials and DXF drawings.">
+  <meta property="og:url" content="https://ed-marsh.github.io/chamber-planner/">
+  <meta property="og:image" content="https://ed-marsh.github.io/assets/chamber-planner/gui.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Anechoic Chamber Panel Planner",
+    "description": "Free tool to plan an anechoic chamber: enter the dimensions and get a panel cut list, hat and flat cut list, bill of materials and DXF drawings.",
+    "codeRepository": "https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/license/mit",
+    "author": { "@type": "Person", "name": "Ed Marsh", "url": "https://ed-marsh.github.io/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="home" href="/">Ed Marsh</a>
+      <nav>
+        <a href="/meshtoys/">MeshToys</a>
+        <a href="/chamber-planner/" aria-current="page">Chamber planner</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Anechoic Chamber Panel Planner</h1>
+    <p class="lead">Enter the size of your chamber and get drawings, a bill of materials and cut lists. It is for chambers built from steel-clad hardboard panels joined with hat and flat metalwork, with all dimensions in millimetres.</p>
+    <p><a href="https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner/releases/latest">Download for Windows</a> or <a href="https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner">see the source on GitHub</a>.</p>
+
+    <div class="shots">
+      <img src="/assets/chamber-planner/gui.png" width="1300" height="900" alt="Chamber Planner window with the dimensions form and a 3D view of the chamber">
+      <img src="/assets/chamber-planner/chamber_3d.png" width="760" height="699" alt="3D drawing of a 4000 by 3000 mm chamber showing its panels, seams and door opening">
+    </div>
+
+    <h2>What you get</h2>
+    <ul>
+      <li>2D and 3D CAD drawings in DXF, including an exploded view.</li>
+      <li>A full bill of materials.</li>
+      <li>A panel cut list, with the cut pieces nested onto sheets.</li>
+      <li>A hat and flat cut list, packed onto stock bars.</li>
+    </ul>
+
+    <h2>What you can set</h2>
+    <ul>
+      <li>Internal length, width and height. The external size follows from the panel thickness.</li>
+      <li>Board and steel thickness, with a different board for any surface such as a thinner ceiling.</li>
+      <li>Sheet size (2440 x 1220 mm by default) and saw kerf.</li>
+      <li>A staggered running-bond layout or a straight grid.</li>
+      <li>A door opening on any wall, with the panels cut around it.</li>
+    </ul>
+    <p>The tool plans the panel layout only. It does not check structural adequacy, support spacing or acoustic performance.</p>
+
+    <h2>Get it</h2>
+    <p>The <a href="https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner/releases/latest">latest release</a> has a Windows app with a live 3D view (<code>ChamberPlanner.exe</code>) and a command-line version (<code>chamber-cli.exe</code>). No Python needed.</p>
+    <div class="note">
+      <p><strong>Windows Defender / SmartScreen warning.</strong> These executables are <strong>not code-signed</strong>, and unsigned PyInstaller one-file programs are often flagged by Windows Defender, SmartScreen or other antivirus tools (a "Windows protected your PC" screen, or a false-positive detection). The source is all in this repository and the executables are built from it by the public GitHub Actions workflow. If your machine objects, use the <code>-onedir.zip</code> downloads, which are flagged far less often, or run from source. Click <em>More info</em> then <em>Run anyway</em> only if you trust the download.</p>
+    </div>
+    <p>"This repository" above means the <a href="https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner">project on GitHub</a>.</p>
+
+    <h3>From source</h3>
+    <p>You need Python 3.10 or newer.</p>
+    <pre><code>git clone https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner.git
+cd Anechoic-Chamber-Panel-Planner
+pip install -r requirements.txt
+
+python -m chamber.gui                        # the app
+python chamber.py example_config.json -o out # the command line</code></pre>
+
+    <h2>Disclaimer</h2>
+    <div class="note">
+      <p><strong>Disclaimer.</strong> This software is provided as is, without warranty of any kind. It is a planning aid: the quantities, cut lengths and drawings it produces are estimates and may be wrong or unsuitable for your build. Check every figure against your own measurements and materials before you order or cut anything. The author accepts no responsibility or liability for errors, wasted materials, cost, delay, injury or any other loss arising from its use, or if it does not work perfectly for you.</p>
+    </div>
+
+    <h2>Licence</h2>
+    <p><a href="https://github.com/Ed-Marsh/Anechoic-Chamber-Panel-Planner/blob/main/LICENSE">MIT licensed</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/Ed-Marsh">GitHub</a>
+      <a href="https://www.slsoftware.co.uk">SL Software</a>
+      <a href="https://www.slsoftware.co.uk/contact/">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
