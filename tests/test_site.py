@@ -15,6 +15,11 @@ PAGES = {
         "Ed Marsh builds software at SL Software in the UK. MeshToys for Meshtastic, "
         "the FaceChan imageboard, an anechoic chamber planner and more.",
     ),
+    "/meshtoys/": (
+        "MeshToys: Meshtastic bot with LoRa games and tools",
+        "Run weather, mail, offline Wikipedia and text games like Zork over Meshtastic "
+        "LoRa radio, from a PC or Raspberry Pi at home. Free to download.",
+    ),
 }
 MAX_IMAGE_BYTES = 400 * 1024
 

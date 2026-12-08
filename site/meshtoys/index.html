@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshToys: Meshtastic bot with LoRa games and tools</title>
+  <meta name="description" content="Run weather, mail, offline Wikipedia and text games like Zork over Meshtastic LoRa radio, from a PC or Raspberry Pi at home. Free to download.">
+  <link rel="canonical" href="https://ed-marsh.github.io/meshtoys/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MeshToys: Meshtastic bot with LoRa games and tools">
+  <meta property="og:description" content="Run weather, mail, offline Wikipedia and text games like Zork over Meshtastic LoRa radio, from a PC or Raspberry Pi at home. Free to download.">
+  <meta property="og:url" content="https://ed-marsh.github.io/meshtoys/">
+  <meta property="og:image" content="https://ed-marsh.github.io/assets/meshtoys/help.jpg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "MeshToys",
+    "description": "Run weather, mail, offline Wikipedia and text games like Zork over Meshtastic LoRa radio, from a PC or Raspberry Pi at home. Free to download.",
+    "codeRepository": "https://github.com/Ed-Marsh/MeshToys",
+    "programmingLanguage": "Python",
+    "author": { "@type": "Person", "name": "Ed Marsh", "url": "https://ed-marsh.github.io/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="home" href="/">Ed Marsh</a>
+      <nav>
+        <a href="/meshtoys/" aria-current="page">MeshToys</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>MeshToys: games and tools over Meshtastic LoRa radio</h1>
+    <p class="lead">Send a direct message from your handheld <a href="https://meshtastic.org">Meshtastic</a> node, and a PC or Raspberry Pi at home runs it and replies over the mesh. You need no phone signal or internet on your side.</p>
+    <p><a href="https://github.com/Ed-Marsh/MeshToys">Get MeshToys on GitHub</a></p>
+
+    <div class="shots phones">
+      <img src="/assets/meshtoys/help.jpg" width="540" height="589" alt="The MeshToys /help menu in the Meshtastic Android app">
+      <img src="/assets/meshtoys/games.jpg" width="540" height="732" alt="The /games menu listing Adventure, Trek, Wumpus and Zork">
+      <img src="/assets/meshtoys/trek.jpg" width="540" height="942" alt="A Super Star Trek quadrant map sent as a Meshtastic message">
+      <img src="/assets/meshtoys/wiki.jpg" width="540" height="831" alt="An offline Wikipedia article about hypothermia received over LoRa">
+      <img src="/assets/meshtoys/forecast.jpg" width="540" height="678" alt="A two-day weather forecast received over LoRa">
+      <img src="/assets/meshtoys/mail.jpg" width="540" height="549" alt="The /mail commands for leaving messages for other nodes">
+    </div>
+
+    <h2>What you can send</h2>
+
+    <h3>Text games</h3>
+    <p>Play <strong>Zork</strong> (the original mainframe version), <strong>Colossal Cave Adventure</strong>, <strong>Hunt the Wumpus</strong> and <strong>Super Star Trek</strong> in messages of up to 200 bytes. Your game is saved after every move, per node, so several people can play at once and carry on after a restart.</p>
+
+    <h3>Tools</h3>
+    <p>Weather and forecast, signal reports, how many nodes the bridge has heard, uptime and status, ping and a calculator.</p>
+
+    <h3>Mail</h3>
+    <p>Leave a message for a node that is out of range or switched off. It is delivered when that node is next heard. Mail is stored in plain text on the bridge machine, so the person running it can read it.</p>
+
+    <h3>Offline Wikipedia</h3>
+    <p>Look things up from files on the bridge machine, even with the internet down.</p>
+    <p>Mail and Wikipedia are off until you switch them on.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A Meshtastic node connected to the machine running the bridge, over USB or WiFi. The tested target is a Heltec V4.</li>
+      <li>Python 3.10 or newer. It runs on Windows, Linux and a Raspberry Pi Zero W.</li>
+      <li>Internet on the bridge machine for the weather commands only. Everything else works offline.</li>
+    </ul>
+
+    <h2>Quick start</h2>
+    <pre><code>git clone https://github.com/Ed-Marsh/MeshToys.git
+cd MeshToys
+pip install meshtastic pypubsub requests
+
+# USB, auto-detects the port. Use your own latitude and longitude.
+python mesh_bridge.py --lat 51.50 --lon -0.12 --dm-only</code></pre>
+    <p>Then send <code>/help</code> as a direct message to your bridge node from another node.</p>
+    <p>Anyone who can reach your node over the mesh can trigger commands unless you restrict it. Use <code>--dm-only</code>, and <code>--allow</code> before adding any command that changes something.</p>
+
+    <h2>Guides</h2>
+    <ul>
+      <li><a href="https://github.com/Ed-Marsh/MeshToys/blob/main/docs/bridge-reference.md">Bridge reference</a>: every option, WiFi setup and security.</li>
+      <li><a href="https://github.com/Ed-Marsh/MeshToys/blob/main/docs/raspberry-pi-zero-w.md">Running on a Raspberry Pi Zero W</a>, starting at boot.</li>
+      <li><a href="https://github.com/Ed-Marsh/MeshToys/blob/main/docs/troubleshooting.md">Troubleshooting</a>.</li>
+    </ul>
+
+    <h2>Licence</h2>
+    <p>MeshToys' own code is <a href="https://github.com/Ed-Marsh/MeshToys/blob/main/LICENSE">MIT licensed</a>, with one important exception: the Zork game files are for non-commercial, hobby use only, and Colossal Cave and Wumpus are ports or rewrites of other people's work. Read the <a href="https://github.com/Ed-Marsh/MeshToys/blob/main/NOTICE">NOTICE file</a> before you use or share any of the games.</p>
+    <p>MeshToys is not affiliated with or endorsed by Meshtastic, Infocom, Activision, Microsoft, MIT or any of the people credited in that file.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/Ed-Marsh">GitHub</a>
+      <a href="https://www.slsoftware.co.uk">SL Software</a>
+      <a href="https://www.slsoftware.co.uk/contact/">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
