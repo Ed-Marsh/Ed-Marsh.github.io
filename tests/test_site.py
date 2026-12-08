@@ -184,6 +184,17 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn("no data collection", text)
         self.assertIn("IP address is stored", text)
 
+    def test_facechan_screenshots(self):
+        names = ["feed", "boards", "board", "communities", "admin", "admin-federation", "settings"]
+        page = self.load("/facechan/")
+        self.assertEqual(
+            sorted(image["src"] for image in page.images),
+            sorted(f"/assets/facechan/{name}.png" for name in names),
+        )
+        self.assertEqual(page.meta["og:image"], f"{BASE}/assets/facechan/boards.png")
+        home = self.load("/")
+        self.assertIn("/assets/facechan/boards.png", [image["src"] for image in home.images])
+
     def test_header_focus_ring_shows_on_the_band(self):
         css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
         self.assertIn(".site-header :focus-visible", css)
