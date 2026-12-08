@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceChan: self-hosted anonymous imageboard (ActivityPub)</title>
+  <meta name="description" content="A free, MIT licensed anonymous imageboard you host yourself, over Tor or clearnet, with ActivityPub federation between instances. Runs with Docker.">
+  <link rel="canonical" href="https://ed-marsh.github.io/facechan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FaceChan: self-hosted anonymous imageboard (ActivityPub)">
+  <meta property="og:description" content="A free, MIT licensed anonymous imageboard you host yourself, over Tor or clearnet, with ActivityPub federation between instances. Runs with Docker.">
+  <meta property="og:url" content="https://ed-marsh.github.io/facechan/">
+  <meta property="og:image" content="https://ed-marsh.github.io/assets/og-default.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "FaceChan",
+    "description": "A free, MIT licensed anonymous imageboard you host yourself, over Tor or clearnet, with ActivityPub federation between instances. Runs with Docker.",
+    "codeRepository": "https://github.com/Ed-Marsh/FaceChan",
+    "programmingLanguage": ["Python", "JavaScript"],
+    "license": "https://opensource.org/license/mit",
+    "author": { "@type": "Person", "name": "Ed Marsh", "url": "https://ed-marsh.github.io/" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="home" href="/">Ed Marsh</a>
+      <nav>
+        <a href="/meshtoys/">MeshToys</a>
+        <a href="/chamber-planner/">Chamber planner</a>
+        <a href="/facechan/" aria-current="page">FaceChan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>FaceChan: a self-hosted anonymous imageboard</h1>
+    <p class="lead">Run your own board over Tor or the open web, with no advertisers or third-party trackers. Instances federate over ActivityPub, so there is no central authority.</p>
+    <p><a href="https://github.com/Ed-Marsh/FaceChan">Get FaceChan on GitHub</a></p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Imageboard basics:</strong> boards, threads, post numbers, sage and quoting, posting anonymously.</li>
+      <li><strong>A social layer:</strong> communities with invite links, reactions, a personalised feed and private messages.</li>
+      <li><strong>Federation:</strong> connect instances and map their boards to yours from an admin dashboard.</li>
+      <li><strong>Media:</strong> image and short video uploads with metadata stripped.</li>
+      <li><strong>Moderation:</strong> reports, staff roles, and separate hide, quarantine and purge actions.</li>
+      <li><strong>Bot protection:</strong> a honeypot field, and optional self-hosted mCaptcha that works over Tor.</li>
+      <li><strong>Installable:</strong> works on phones and desktops, and installs to the home screen.</li>
+    </ul>
+
+    <h2>Built with</h2>
+    <p>Django and Django REST Framework, React and Vite, PostgreSQL, Redis and Celery, all run with Docker Compose.</p>
+
+    <h2>Try it locally</h2>
+    <pre><code>git clone https://github.com/Ed-Marsh/FaceChan.git
+cd FaceChan
+docker compose up --build -d</code></pre>
+    <p>The site is then at <code>http://localhost</code>. A fresh database is filled with sample boards and threads. To make yourself an admin:</p>
+    <pre><code>docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py grant_admin &lt;username&gt;</code></pre>
+
+    <h2>Deploy it</h2>
+    <ul>
+      <li><a href="https://github.com/Ed-Marsh/FaceChan/blob/main/DEPLOYMENT.md">Choosing how to deploy</a></li>
+      <li><a href="https://github.com/Ed-Marsh/FaceChan/blob/main/DEPLOYMENT_CLEARNET.md">Clearnet guide</a></li>
+      <li><a href="https://github.com/Ed-Marsh/FaceChan/blob/main/DEPLOYMENT_ONION.md">Tor onion service guide</a></li>
+      <li><a href="https://github.com/Ed-Marsh/FaceChan/blob/main/DEPLOYMENT_FEDERATION.md">Federation guide</a></li>
+    </ul>
+
+    <h2>If you run an instance</h2>
+    <div class="note">
+      <p><strong>You are the service provider.</strong> The legal duties of running an online service fall on you, the operator, not on the author of the software.</p>
+      <p><strong>There is no working CSAM detection out of the box.</strong> Uploads pass a checkpoint, but no detection provider is connected to it, so nothing is detected or blocked. You must integrate one before relying on it, or describing your instance as having it.</p>
+      <p><strong>Posts are not untraceable to the operator.</strong> Each sender's IP address is stored with every thread and post, for abuse tracing. It is personal data, so you need a lawful basis and a retention policy. On a Tor instance it will not be the user's real address.</p>
+      <p>Read <a href="https://github.com/Ed-Marsh/FaceChan/blob/main/COMPLIANCE.md">Compliance and operator responsibility</a> before you deploy.</p>
+    </div>
+
+    <h2>Licence</h2>
+    <p><a href="https://github.com/Ed-Marsh/FaceChan/blob/main/LICENSE">MIT licensed</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="https://github.com/Ed-Marsh">GitHub</a>
+      <a href="https://www.slsoftware.co.uk">SL Software</a>
+      <a href="https://www.slsoftware.co.uk/contact/">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
