@@ -1,6 +1,6 @@
 # Portfolio site: design
 
-Date: 2026-12-08. Status: awaiting approval.
+Date: 2026-12-08. Status: approved 2026-12-08.
 
 Items marked **(my call)** were not discussed and can be changed.
 
