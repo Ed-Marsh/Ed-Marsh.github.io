@@ -185,7 +185,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn("IP address is stored", text)
 
     def test_facechan_screenshots(self):
-        names = ["feed", "boards", "board", "communities", "admin", "admin-federation", "settings"]
+        names = ["feed", "boards", "board", "communities", "create-community",
+                 "moderation", "admin", "admin-federation", "settings"]
         page = self.load("/facechan/")
         self.assertEqual(
             sorted(image["src"] for image in page.images),
