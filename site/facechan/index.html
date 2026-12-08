@@ -11,6 +11,7 @@
   <meta property="og:description" content="A free, MIT licensed anonymous imageboard you host yourself, over Tor or clearnet, with ActivityPub federation between instances. Runs with Docker.">
   <meta property="og:url" content="https://ed-marsh.github.io/facechan/">
   <meta property="og:image" content="https://ed-marsh.github.io/assets/og-default.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
   {
@@ -39,7 +40,7 @@
 
   <main>
     <h1>FaceChan: a self-hosted anonymous imageboard</h1>
-    <p class="lead">Run your own board over Tor or the open web, with no advertisers and no data collection. Instances federate over ActivityPub, so there is no central authority.</p>
+    <p class="lead">Run your own board over Tor or the open web, with no advertisers or third-party trackers. Instances federate over ActivityPub, so there is no central authority.</p>
     <p><a href="https://github.com/Ed-Marsh/FaceChan">Get FaceChan on GitHub</a></p>
 
     <h2>What it does</h2>
@@ -76,6 +77,7 @@ docker compose exec web python manage.py grant_admin &lt;username&gt;</code></pr
     <div class="note">
       <p><strong>You are the service provider.</strong> The legal duties of running an online service fall on you, the operator, not on the author of the software.</p>
       <p><strong>There is no working CSAM detection out of the box.</strong> Uploads pass a checkpoint, but no detection provider is connected to it, so nothing is detected or blocked. You must integrate one before relying on it, or describing your instance as having it.</p>
+      <p><strong>Posts are not untraceable to the operator.</strong> Each sender's IP address is stored with every thread and post, for abuse tracing. It is personal data, so you need a lawful basis and a retention policy. On a Tor instance it will not be the user's real address.</p>
       <p>Read <a href="https://github.com/Ed-Marsh/FaceChan/blob/main/COMPLIANCE.md">Compliance and operator responsibility</a> before you deploy.</p>
     </div>
 

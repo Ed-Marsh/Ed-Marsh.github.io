@@ -104,61 +104,71 @@ def exists_exact_case(relative):
 
 
 class SiteTests(unittest.TestCase):
-    def pages(self):
-        for path in PAGES:
-            with self.subTest(page=path):
-                file = SITE / file_for(path)
-                self.assertTrue(file.is_file(), f"missing {file}")
-                yield path, Page(file.read_text(encoding="utf-8"))
+    def load(self, path):
+        file = SITE / file_for(path)
+        self.assertTrue(file.is_file(), f"missing {file}")
+        return Page(file.read_text(encoding="utf-8"))
 
     def test_head(self):
-        for path, page in self.pages():
-            title, description = PAGES[path]
-            self.assertEqual(page.lang, "en-GB")
-            self.assertIn("width=device-width", page.meta.get("viewport", ""))
-            self.assertEqual(page.title, title)
-            self.assertEqual(page.meta.get("description"), description)
-            self.assertLessEqual(len(title), 60)
-            self.assertLessEqual(len(description), 160)
-            self.assertEqual(page.canonical, BASE + path)
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                title, description = PAGES[path]
+                self.assertEqual(page.lang, "en-GB")
+                self.assertIn("width=device-width", page.meta.get("viewport", ""))
+                self.assertEqual(page.title, title)
+                self.assertEqual(page.meta.get("description"), description)
+                self.assertLessEqual(len(title), 60)
+                self.assertLessEqual(len(description), 160)
+                self.assertEqual(page.canonical, BASE + path)
 
     def test_open_graph(self):
-        for path, page in self.pages():
-            self.assertTrue(page.meta.get("og:title"))
-            self.assertTrue(page.meta.get("og:description"))
-            self.assertEqual(page.meta.get("og:url"), BASE + path)
-            image = page.meta.get("og:image", "")
-            self.assertTrue(image.startswith(BASE + "/"), image)
-            self.assertTrue(exists_exact_case(file_for(image[len(BASE) :])), image)
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                self.assertTrue(page.meta.get("og:title"))
+                self.assertTrue(page.meta.get("og:description"))
+                self.assertEqual(page.meta.get("og:url"), BASE + path)
+                image = page.meta.get("og:image", "")
+                self.assertTrue(image.startswith(BASE + "/"), image)
+                self.assertTrue(exists_exact_case(file_for(image[len(BASE) :])), image)
 
     def test_json_ld(self):
-        for _, page in self.pages():
-            self.assertEqual([kind for kind, _ in page.scripts], ["application/ld+json"])
-            self.assertIn("@type", json.loads(page.scripts[0][1]))
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                self.assertEqual([kind for kind, _ in page.scripts], ["application/ld+json"])
+                self.assertIn("@type", json.loads(page.scripts[0][1]))
 
     def test_one_h1(self):
-        for _, page in self.pages():
-            self.assertEqual(page.h1_count, 1)
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                self.assertEqual(page.h1_count, 1)
 
     def test_internal_links(self):
-        for _, page in self.pages():
-            for ref in page.refs:
-                if ref.startswith("/"):
-                    self.assertTrue(exists_exact_case(file_for(ref)), f"broken: {ref}")
-                else:
-                    self.assertTrue(
-                        ref.startswith(("https://", "#")), f"not root-relative: {ref}"
-                    )
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                for ref in page.refs:
+                    if ref.startswith("/"):
+                        self.assertTrue(exists_exact_case(file_for(ref)), f"broken: {ref}")
+                    else:
+                        self.assertTrue(
+                            ref.startswith(("https://", "#")), f"not root-relative: {ref}"
+                        )
 
     def test_images(self):
-        for _, page in self.pages():
-            for image in page.images:
-                src = image.get("src", "")
-                self.assertTrue(image.get("alt", "").strip(), f"no alt: {src}")
-                self.assertTrue(image.get("width"), f"no width: {src}")
-                self.assertTrue(image.get("height"), f"no height: {src}")
-                size = (SITE / file_for(src)).stat().st_size
-                self.assertLessEqual(size, MAX_IMAGE_BYTES, f"too big: {src}")
+        for path in PAGES:
+            with self.subTest(page=path):
+                page = self.load(path)
+                for image in page.images:
+                    src = image.get("src", "")
+                    self.assertTrue(image.get("alt", "").strip(), f"no alt: {src}")
+                    self.assertTrue(image.get("width"), f"no width: {src}")
+                    self.assertTrue(image.get("height"), f"no height: {src}")
+                    size = (SITE / file_for(src)).stat().st_size
+                    self.assertLessEqual(size, MAX_IMAGE_BYTES, f"too big: {src}")
 
     def test_no_email(self):
         self.assertTrue(SITE.is_dir(), "no site/ folder")
@@ -168,6 +178,22 @@ class SiteTests(unittest.TestCase):
                     text = file.read_text(encoding="utf-8")
                     self.assertNotIn("mailto:", text)
                     self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", text))
+
+    def test_facechan_is_honest_about_ip_logging(self):
+        text = (SITE / "facechan" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("no data collection", text)
+        self.assertIn("IP address is stored", text)
+
+    def test_header_focus_ring_shows_on_the_band(self):
+        css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertIn(".site-header :focus-visible", css)
+
+    def test_favicon(self):
+        for path in PAGES:
+            with self.subTest(page=path):
+                text = (SITE / file_for(path)).read_text(encoding="utf-8")
+                self.assertIn('<link rel="icon" href="/assets/favicon.svg"', text)
+        self.assertTrue(exists_exact_case("assets/favicon.svg"))
 
     def test_sitemap(self):
         file = SITE / "sitemap.xml"

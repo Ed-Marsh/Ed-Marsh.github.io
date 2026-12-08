@@ -49,6 +49,10 @@ a {
   outline-offset: 2px;
 }
 
+.site-header :focus-visible {
+  outline-color: var(--band-ink);
+}
+
 img {
   max-width: 100%;
   height: auto;
