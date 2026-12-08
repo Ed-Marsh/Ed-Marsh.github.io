@@ -6,6 +6,7 @@ import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 BASE = "https://ed-marsh.github.io"
@@ -167,6 +168,19 @@ class SiteTests(unittest.TestCase):
                     text = file.read_text(encoding="utf-8")
                     self.assertNotIn("mailto:", text)
                     self.assertIsNone(re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", text))
+
+    def test_sitemap(self):
+        file = SITE / "sitemap.xml"
+        self.assertTrue(file.is_file(), "missing sitemap.xml")
+        urls = [el.text for el in ElementTree.parse(file).iter() if el.tag.endswith("loc")]
+        self.assertEqual(sorted(urls), sorted(BASE + path for path in PAGES))
+
+    def test_robots(self):
+        file = SITE / "robots.txt"
+        self.assertTrue(file.is_file(), "missing robots.txt")
+        lines = file.read_text(encoding="utf-8").splitlines()
+        self.assertIn(f"Sitemap: {BASE}/sitemap.xml", lines)
+        self.assertNotIn("Disallow: /", lines)
 
 
 if __name__ == "__main__":
