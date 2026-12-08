@@ -186,7 +186,7 @@ class SiteTests(unittest.TestCase):
 
     def test_facechan_screenshots(self):
         names = ["feed", "boards", "board", "communities", "create-community",
-                 "moderation", "admin", "admin-federation", "settings"]
+                 "moderation", "admin", "admin-federation", "settings", "thread"]
         page = self.load("/facechan/")
         self.assertEqual(
             sorted(image["src"] for image in page.images),
